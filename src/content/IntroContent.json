@@ -1,9 +1,9 @@
 {
-  "title": "Landing page template for developers & startups",
-  "text": "Beautifully designed templates using React.js, ant design and styled-components! Save weeks of time and build your landing page in minutes.",
+  "title": "Available - No one reschedules on my watch",
+  "text": "An automatic booking system for self-study rooms that helps reduce repetitive tasks for librarians and avoids scheduling conflicts. Book your study room anytime with just a few clicks.",
   "button": [
     {
-      "title": "Explore"
+      "title": "Book Now"
     },
     {
       "title": "Learn more",

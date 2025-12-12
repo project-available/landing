@@ -1,16 +1,16 @@
 {
-  "title": "Light, fast & responsive",
-  "text": "This template is ready to use, so you don't need to change anything at a component level, unless you want to customize the default styling.",
+  "title": "The Problem We Solve",
+  "text": "Students must contact the librarian via email, phone call, or message every time they wish to book a self-study room. This creates repetitive tasks for librarians and causes overlapping bookings.",
   "section": [
     {
-      "title": "Why Antd?",
-      "content": "Ant Design is a React UI library that has a lot of easy-to-use components for building elegant UI.",
-      "icon": "notes.svg"
+      "title": "Real-time Availability",
+      "content": "View all available time slots in real-time and avoid scheduling conflicts with instant updates.",
+      "icon": "product-launch.svg"
     },
     {
-      "title": "Why styled-components?",
-      "content": "Styled Components gives you total control over your components.",
-      "icon": "notes.svg"
+      "title": "Instant Booking",
+      "content": "Book your study room anytime with a few clicks. Get instant confirmation without waiting for the librarian.",
+      "icon": "graphs.svg"
     }
   ]
 }

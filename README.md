@@ -1,112 +1,99 @@
-![landy](https://user-images.githubusercontent.com/48876996/121569479-e179db80-ca31-11eb-8a48-9c3de9b142f3.gif)
+<p align="center">
+  <h2 align="center">Available</h2>
+    <div align="center">
+      <img width="320" height="320" alt="clock" src="https://github.com/user-attachments/assets/b4ca8f81-5c8b-4fca-9d40-1212d614dad6" />
+    </div>
+  <p align="center">No one reschedules on my watch</p>
+</p>
 
-![Landy React Template License](https://img.shields.io/github/license/Adrinlol/landy-react-template)
-![Landy React Template Release Date](https://img.shields.io/github/release-date/Adrinlol/landy-react-template)
-![Landy React TemplateStars](https://img.shields.io/github/stars/Adrinlol/landy-react-template)
-![Landy React Template Language](https://img.shields.io/github/languages/top/Adrinlol/landy-react-template)
-![Landy React Template TypeScript](https://badgen.net/npm/types/tslib)
+### 1. Project overview
+Our fellow students must contact the librarian via email, phone call, or message every time they wish to book a self-study room for their group of friends. As someone who uses this service frequently, I find it beneficial to create an automatic system that helps reduce repetitive tasks for the librarian when receiving booking requests and avoids overlapping with others.
 
-## Free React landing page template
+### 2. Market research
+Right now, there ain't any automatic system that runs on its own, but instead, the way it tracks the booking record was recording all of the requests in a simple spreadsheet. The student has to contact the librarian in charge and request a reservation via email, phone call, and message. We obtained this information by conducting a brief survey on our HCMUT campus, and here is what we found when asking how they were using the service.
 
-[Landy][Landy] is an open-source React landing page template written in TypeScript, designed for developers and startups, who want to create a quick and professional landing page for their business or project.
+<img width="350" alt="image" src="https://github.com/user-attachments/assets/5c5a445d-f495-44b6-b9b8-03f626c6808e" />
 
-This React template comes with multi-lingual support, smooth animations, set of ready to use sections and most importantly, all of the content is stored in the JSON files, so that you can manage the texts without having any prior knowledge in React.js.
+The majority of people using the service regularly confirm that the only option to book a room is to contact that single librarian.
+We also have a little fun discovery that a lot of others haven't used this service before (27.4%)
 
-## Table of contents
+And here is how to librarian keeps track of the records:
 
-- [Features](#features)
-- [Google Lighthouse](#google-lighthouse)
-  - [Performance](#performance)
-  - [Accessibility](#accessibility)
-  - [Best Practices](#best-practices)
-  - [SEO](#seo)
-- [Demo](#demo)
-- [Installation](#installation)
-- [Special Thanks](#special-thanks)
-- [Usage](#usage)
-- [License](#license)
+<img width="528" height="399" alt="image" src="https://github.com/user-attachments/assets/30e2f47b-53cd-48b0-8e29-bd0c73aeb737" />
 
-## Features
+Clearly, the system doesn't have any statistical functionality. After contacting the current librarian in charge, we decided to collaborate on finding a more effective way to manage all this data. This is the current system that we want to improve on.
 
-Your project will have everything you need to build a modern single-page React app:
+When asked if they have any problems with the current system, here is the result:
 
-- 🎁 **Modern** – Template created using the latest features of React (State management using Hooks, Code-Splitting to reduce the bundle size)
+<img width="619" height="250" alt="image" src="https://github.com/user-attachments/assets/f28121f1-5e1c-4cf9-9ddb-a6af03c232c8" />
 
-- 💻 **Responsive** – Highly responsive and reusable UI components, that change depending on the provided props
+The majority have the same problem of getting an overlapping timeline when booking because of couldn't see available timeslots.
 
-- 🚀 **Fast** – Buttery smooth experience thanks to the implementation of best practices and no third party dependencies, resulting in <b>PERFECT</b> Google Lighthouse scores
+### 3. System comparison
 
-- 🏷 **TypeScript support** – Landy is written in TypeScript to improve the DX
+| Criteria                 | Traditional Booking (via Librarian)                         | Our app                                     |
+|--------------------------|-------------------------------------------------------------|-------------------------------------------------------|
+| **Booking Method**        | Contact librarian by email, phone, or message               | Use an app                          |
+| **Availability Visibility** | User cannot see available time slots directly              | User can view all available slots in real time        |
+| **Response Time**         | Depends on librarian’s availability (potential waiting overhead) | Instant confirmation and updates                      |
+| **Error Handling**        | Possible human errors (missed messages)     | Automated conflict detection prevents double bookings |
+| **User Convenience**      | Inconvenient—requires manual communication and waiting     | Very convenient—book anytime with a few clicks        |
+| **Data Storage**          | Reservation records stored manually in spreadsheets         | All data stored and managed in a database automatically|
+| **Statistics & Reporting**| Hard to generate accurate statistics; manual data analysis | Easy to generate reports and analyze usage patterns   |
+| **System Dependency**     | Relies on librarian’s manual actions                         | Relies on reliable software and internet access       |
+| **Overall Efficiency**    | Slow, prone to delays                                        | Fast, efficient, and user-friendly                     |
 
-- 🌍 **Internationalization** - Prebuilt standalone file that works in every environment and doesn't require reloading the page to translate the content
+Clearly, a booking system would easily solve all of the existing problems, thus we created this project named it `available`
 
-- 🛸 **Routing** - Each file inside the src/pages directory will generate its own route, so you don't have to manually handle the routing
+### 4. Business Canvas model
+<img width="900" alt="image" src="https://github.com/user-attachments/assets/c0421fdb-4b9b-4d59-91d1-bb1e6f815a60" />
 
-- 🤙 **Contact Form** - Contact form written in React Hooks, with uncontrolled form validation to reduce unnecessary performance penalty. You just need to provide the endpoint
+### 5. MVP Features
+These are core features of the app that we want to have in our first release:
+* Authentication system
+* User profile
+* Booking service
+  * Real-time update on rooms' status
+  * Reserve a room
+  * Booking history
+* Statistics
+<img width="640" alt="Impact Effort Matrix (Copy)" src="https://github.com/user-attachments/assets/5370e2ae-9e7b-48a9-b167-664e71cbe6b9" />
 
-- ⚙️ **Maintenance** - All of the content is stored in the JSON files, so that you can easily manage the content of the website
+### 6. User flow
+```mermaid
+---
+config:
+  theme: redux
+  layout: dagre
+---
+flowchart TB
+    Start(["Start registration flow"]) --> D{"Already a member?"}
+    D -- No --> E["Want to register?"]
+    E -- Yes --> F1["Fill registration form"]
+    F1 --> R{"Valid registration?"}
+    R -- No --> F1
+    R -- Yes --> End2
+    E -- No --> F2["Login via Google?"]
+    F2 -- No --> End1(["Exit"])
+    F2 -- Yes --> G["Google authentication"]
+    G --> End2(["User logged in successfully"])
+    D -- Yes --> H["Enter email and password"]
+    H --> I{"Valid user credentials?"}
+    I -- No --> J["Login failed"]
+    J --> K{"Forgot password?"}
+    K -- No --> H
+    K -- Yes --> K1["Reset password"]
+    K1 --> H
+    I -- Yes --> End2
 
-## Google Lighthouse
-
-![1](https://user-images.githubusercontent.com/48876996/121569366-c313e000-ca31-11eb-940c-187f556ff0d6.png)
-
-[Google Lighthouse][Google Lighthouse] is an open-source, automated tool for measuring the quality of web pages. Google Lighthouse audits performance, accessibility and search engine optimization of web pages.
-
-### Performance
-
-Audits for metrics like first paint and time to interactive to determine lag.
-
-### Accessibility
-
-Checks for common issues that may prevent users from accessing your content.
-
-### Best Practices
-
-Looks for everything from HTTPS usage to correct image aspect ratios.
-
-### SEO 
-
-Checks for best practices to ensure your site is discoverable.
-
-
-## Demo
-
-Check the live demo here 👉️ https://landy-web.netlify.app/
-
-
-### Installation
-
-You’ll need to have Node 10.16.0 or later version on your local development machine (but it’s not required on the server). I recommend using the latest LTS version.
-
-To create a new app, you have to:
-
-Begin by cloning this repository to establish your own local copy. This process is straightforward and ensures you have all the necessary files and resources at your fingertips. You can find step-by-step instructions in this helpful article: Cloning a [repository on GitHub.com](https://docs.github.com/en/repositories/creating-and-managing-repositories/cloning-a-repository#cloning-a-repository).
-
-## What's included
-
-- [antd][antd] - React UI library that contains a set of high quality components.
-- [react-awesome-reveal][react-awesome-reveal] - High performance library that adds reveal animations using the Intersection Observer API.
-- [styled-componets][styled-componets] - Variant on “CSS-in-JS”—which solves many of the problems with traditional CSS.
-- [i18next][i18next] - Internationalization-framework written in and for JavaScript.
-
-## Special thanks
-
-[whoooa][whoooa] - Use fantastic, handmade illustrations with easily changeable colors and different styles.
-
-## Usage
-
-Use it for whatever you want, and be sure to reach out to me on [Twitter](https://twitter.com/Adrinlolx) if you have any questions, or build something cool with it.
-
-## License
-
-Licensed under the MIT license.
-
-<!-- prettier-ignore-start -->
-[antd]: https://github.com/ant-design/ant-design
-[react-awesome-reveal]: https://www.npmjs.com/package/react-awesome-reveal
-[styled-componets]: https://github.com/styled-components/styled-components
-[i18next]: https://github.com/i18next/i18next
-[whoooa]: https://www.whoooa.rocks/
-[Landy]: https://www.npmjs.com/package/cra-template-adrinlol
-[Google Lighthouse]: https://developers.google.com/web/tools/lighthouse
-<!-- prettier-ignore-end -->
+    A9(["Start booking flow"]) --> B9["Show list of available rooms"]
+    B9 --> B10["Select a room"]
+    B10 --> B11["Show room detail"]
+    B11 --> B12["Book room"]
+    B12 --> C9{"Is user logged in?"}
+    C9 -- No --> D9["Go to Login Page"]
+    C9 -- Yes --> E9["Fill Booking Form"]
+    E9 --> F9{"Valid booking request?"}
+    F9 -- Yes --> G9(["User book successfully"])
+    F9 -- No --> B9
+```
